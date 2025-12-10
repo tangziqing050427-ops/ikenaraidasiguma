@@ -1,0 +1,198 @@
+!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>あらいだしぐま — 言語化伴走サービス</title>
+  <!-- 可愛いフォントを読み込み -->
+  <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fg:#333;
+      --muted:#555;
+      --accent:#ff99cc;
+      --card:rgba(255,255,255,0.8);
+      --line:#ddd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin:0;
+      background: linear-gradient(135deg, #ffe6f0, #e6f7ff, #ffffff);
+      color: var(--fg);
+      font-family: 'Kosugi Maru', cursive, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 12px 24px; border-bottom:1px solid var(--line); position: sticky; top:0; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); }
+    .brand { font-weight: 700; letter-spacing: .02em; }
+    .cta { display:flex; gap:12px; }
+    .btn { padding:10px 16px; border:1px solid var(--line); border-radius:8px; background: var(--card); color: var(--fg); }
+    .btn.primary { background: var(--accent); color:#fff; border-color: transparent; font-weight: 600; }
+    .hero { padding: 64px 24px; display:grid; grid-template-columns: 1.2fr 1fr; gap:32px; align-items:center; }
+    .tag { display:inline-block; padding:6px 10px; border:1px solid var(--line); border-radius:999px; color: var(--muted); font-size: 14px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin:16px 0; color: var(--accent); }
+    .lead { color: var(--muted); font-size: 18px; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+    .grid-2 { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+    section { margin: 32px 0; }
+    h2 { font-size: 22px; margin-bottom: 8px; color: var(--accent); }
+    .small { font-size: 14px; color: var(--muted); }
+    .editor { display:flex; gap:16px; }
+    textarea { width:100%; min-height:160px; background:#fff; color: var(--fg); border:1px solid var(--line); border-radius:12px; padding:12px; font-family: 'Kosugi Maru', cursive, sans-serif; }
+    .preview { white-space: pre-wrap; }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); color: var(--muted); }
+    .react { display:flex; gap:8px; }
+    .like, .comment { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background: #fff; color: var(--fg); cursor:pointer; }
+    .comments { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+    .comment-item { border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; }
+    footer { border-top:1px solid var(--line); color: var(--muted); text-align:center; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .editor { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">あらいだしぐま</div>
+    <div class="cta">
+      <a class="btn" href="#sample">サンプル</a>
+      <a class="btn primary" href="#start">はじめる</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="tag">— 難しいことを、あなたの言葉で</span>
+      <h1>新しい情報を作らない。あなたの「考え」を整え、育てる。</h1>
+      <p class="lead">私たちのサービスは、ChatGPTのように「新しい情報を生み出す」ことを目的としていない。その代わりに、あなたの考えを整理し、伝わりやすくまとめるお手伝いをします。</p>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card small">難しい内容をわかりやすく言い換えるヒントを提供</div>
+        <div class="card small">自分の言葉でまとめる力を育てるためのアドバイス</div>
+        <div class="card small">最終的には、自分ひとりでも整理できる状態へ伴走</div>
+      </div>
+      <p class="small" style="margin-top:12px;">「考えを育てる」—— それが、私たちの目指すサポートのかたちです。</p>
+    </div>
+    <div class="card">
+      <div class="pill">対象: 言語化能力が低い人（学生）</div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <h2>作用</h2>
+          <ul class="small">
+            <li>要点抽出・構造化</li>
+            <li>伝わる言い換え</li>
+            <li>自走のためのチェック</li>
+          </ul>
+        </div>
+        <div>
+          <h2>特徴</h2>
+          <ul class="small">
+            <li>短く・具体的・目的直結</li>
+            <li>例→型→自分の言葉の順で練習</li>
+            <li>音声・文字入力を兼備</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="start">
+      <h2>3ステップで「伝わる」に変える</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>ステップ1:</strong> 目的をひと言で
+          <p class="small">誰に、何を、なぜ伝える？</p>
+        </div>
+        <div class="card">
+          <strong>ステップ2:</strong> 要素を分解
+          <p class="small">結論・根拠・例・次の一歩。</p>
+        </div>
+        <div class="card">
+          <strong>ステップ3:</strong> 言い換えと順序調整
+          <p class="small">専門語→身近な例、抽象→具体、長文→箇条書き。</p>
+        </div>
+      </div>
+    </section>
+
+     <section id="sample">
+      <h2>リアクション</h2>
+      <div class="editor">
+        <div class="card" style="flex:1;">
+          <strong>下書き</strong>
+          <textarea id="draft" placeholder="あらいだしぐまに言いたいことを書いてください..."></textarea>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn" onclick="toPreview()">プレビュー</button>
+            <button class="btn" onclick="suggest()">言い換えヒント</button>
+          </div>
+        </div>
+        <div class="card" style="flex:1;">
+          <strong>プレビュー</strong>
+          <div id="preview" class="preview small" style="min-height:160px; margin-top:8px;">— プレビューがここに表示されます —</div>
+          <div class="react" style="margin-top:12px;">
+            <button class="like" onclick="like()">💗 いいね <span id="likeCount">0</span></button>
+            <button class="comment" onclick="toggleComment()">💬 コメント</button>
+          </div>
+          <div id="commentBox" class="card small" style="display:none; margin-top:10px;">
+            <textarea id="commentInput" placeholder="例：ここは例があるともっと伝わる…"></textarea>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button class="btn primary" onclick="addComment()">投稿</button>
+              <button class="btn" onclick="toggleComment()">閉じる</button>
+            </div>
+          </div>
+          <div id="comments" class="comments"></div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:8px;">コメントは「改善ヒント」に変換され、次の編集に活かせます。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 考えを育てる — 言語化伴走サービス</p>
+  </footer>
+
+  <script>
+    const preview = document.getElementById('preview');
+    const draft = document.getElementById('draft');
+    const likeCount = document.getElementById('likeCount');
+    const comments = document.getElementById('comments');
+    const commentBox = document.getElementById('commentBox');
+    const commentInput = document.getElementById('commentInput');
+    let likes = 0;
+
+    function toPreview() {
+      preview.textContent = draft.value.trim() || '— プレビューがここに表示されます —';
+    }
+    function suggest() {
+      const text = draft.value;
+      if (!text.trim()) { alert('下書きを貼り付けてください'); return; }
+      // 簡易ヒント：長文を短句に、抽象語の置き換え例を提示
+      const hints = [
+        '結論→理由→例→次の一歩の順に並べ替えてみましょう。',
+        '抽象語（例：効率化）は、行動＋効果で言い換え（例：手順を3つにして、作業時間を半分に）。',
+        '1文は40文字以内を目安に。長文は箇条書きに分割。'
+      ];
+      alert(hints.join('\n'));
+    }
+    function like() {
+      likes++; likeCount.textContent = likes;
+    }
+    function toggleComment() {
+      commentBox.style.display = (commentBox.style.display === 'none' || commentBox.style.display === '') ? 'block' : 'none';
+    }
+    function addComment() {
+      const v = commentInput.value.trim();
+      if (!v) return;
+      const item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = `<strong>フィードバック:</strong> <span>${v}</span>`;
+      comments.prepend(item);
+      commentInput.value = '';
+      commentBox.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
